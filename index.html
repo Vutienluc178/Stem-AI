@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Tạo Prompt AI Dạy Toán THPT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .prompt-output { 
+            background: #f8fafc; 
+            border-left: 4px solid #3b82f6;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center mb-2">🧮 Bộ Tạo Prompt AI</h1>
+            <p class="text-xl text-center opacity-90">Dạy Toán THPT (Lớp 10-12)</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Form Panel -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-2xl font-semibold mb-6 text-gray-800">📝 Thông tin bài học</h2>
+                
+                <!-- Template Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Chọn loại prompt:</label>
+                    <select id="templateSelect" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="0">0) Khung chuẩn vạn năng</option>
+                        <option value="1">1) Giáo án STEM theo CCCC</option>
+                        <option value="2">2) Bài học "Flipped Classroom"</option>
+                        <option value="3">3) Slide outline 20–30 phút</option>
+                        <option value="4">4) Bộ câu hỏi Socratic</option>
+                        <option value="5">5) Bài tập phân hóa 3 mức (A–B–C)</option>
+                        <option value="6">6) Lỗi sai điển hình & kháng thuốc</option>
+                        <option value="7">7) Dự án mini 1 buổi</option>
+                        <option value="8">8) Đề kiểm tra nhanh (Form/Quiz)</option>
+                        <option value="9">9) Sinh đề LaTeX</option>
+                        <option value="10">10) GeoGebra / Desmos khám phá</option>
+                        <option value="11">11) Ứng dụng CNTT mini</option>
+                        <option value="12">12) Bài toán thực tiễn theo ngành nghề</option>
+                        <option value="13">13) Kịch bản thuyết trình nhóm</option>
+                        <option value="14">14) Kiểm tra miệng 5 phút</option>
+                        <option value="15">15) Ôn tập hệ thống hoá (Mindmap)</option>
+                        <option value="16">16) Bilingual Math (VN–EN)</option>
+                        <option value="17">17) Bộ Warm-up trò chơi 7 phút</option>
+                        <option value="18">18) Phiếu học tập 1 trang (A4)</option>
+                        <option value="19">19) Đánh giá năng lực & rubric</option>
+                        <option value="20">20) Ngân hàng "biến thể bài toán"</option>
+                        <option value="21">21) Lịch trình 1 tuần ôn tập chủ đề</option>
+                        <option value="22">22) Tạo ngữ cảnh kể chuyện (story hook)</option>
+                        <option value="23">23) Hỏi – Đáp kiểu "gia sư AI"</option>
+                        <option value="24">24) Tự động hóa trên Google Sheet (GVCN)</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Form Fields -->
+                <div id="formFields" class="space-y-4">
+                    <!-- Fields will be populated based on template selection -->
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 mt-6">
+                    🚀 Tạo Prompt
+                </button>
+
+                <!-- AI Tools Section -->
+                <div class="mt-8 p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border border-purple-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">🤖 Sử dụng prompt với các AI:</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="https://chatgpt.com" target="_blank" class="flex items-center justify-center bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            💬 ChatGPT
+                        </a>
+                        <a href="https://claude.ai" target="_blank" class="flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            🧠 Claude
+                        </a>
+                        <a href="https://gemini.google.com" target="_blank" class="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            ✨ Gemini
+                        </a>
+                        <a href="https://copilot.microsoft.com" target="_blank" class="flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            🚁 Copilot
+                        </a>
+                        <a href="https://poe.com" target="_blank" class="flex items-center justify-center bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            🎭 Poe
+                        </a>
+                        <a href="https://perplexity.ai" target="_blank" class="flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200">
+                            🔍 Perplexity
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">💡 Sao chép prompt và dán vào AI bạn chọn để bắt đầu!</p>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-semibold text-gray-800">📋 Prompt được tạo</h2>
+                    <button onclick="copyPrompt()" id="copyBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+                        📋 Sao chép
+                    </button>
+                </div>
+                
+                <div id="promptOutput" class="prompt-output p-4 rounded-lg min-h-96 text-sm leading-relaxed">
+                    Chọn loại prompt và điền thông tin để tạo prompt AI...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const templates = {
+            0: {
+                title: "Khung chuẩn vạn năng",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Hàm số bậc hai" },
+                    { id: "grade", label: "Khối lớp", placeholder: "VD: 10, 11, 12" },
+                    { id: "program", label: "Chương trình", placeholder: "VD: CTST, KNTT" },
+                    { id: "objectives", label: "Mục tiêu học tập (3-5 mục tiêu)", placeholder: "VD: Nhận biết khái niệm hàm số bậc hai...", type: "textarea" },
+                    { id: "students", label: "Đối tượng học sinh", placeholder: "VD: Trình độ trung bình, khó khăn về đại số" },
+                    { id: "duration", label: "Thời lượng (phút)", placeholder: "VD: 45" },
+                    { id: "field", label: "Lĩnh vực ứng dụng", placeholder: "VD: tài chính, sinh học, công nghệ" }
+                ],
+                template: `Vai trò: Chuyên gia Sư phạm Toán THPT & thiết kế học tập.
+Ngữ cảnh: Soạn bài về [topic] cho lớp [grade], theo chương trình [program].
+Mục tiêu học tập: [objectives].
+Đối tượng: [students].
+Ràng buộc: Thời lượng [duration] phút, có khởi động–hình thành–luyện tập–vận dụng, kèm bài tập phân hóa 3 mức.
+Đầu ra yêu cầu:
+• Giáo án chi tiết theo CCCC (Context–Challenge–Concept–Create).
+• 10 câu hỏi/bài tập (có lời giải ngắn gọn).
+• 5 câu hỏi gợi mở kiểu Socratic.
+• Tệp LaTeX/Markdown/Slide outline.
+Lưu ý: Ưu tiên ví dụ thực tiễn lĩnh vực: [field]; dùng ký hiệu VN, dấu phẩy thập phân.`
+            },
+            1: {
+                title: "Giáo án STEM theo CCCC",
+                fields: [
+                    { id: "topic", label: "Chủ đề toán", placeholder: "VD: Hình học không gian" },
+                    { id: "grade", label: "Lớp", placeholder: "VD: 10, 11, 12" },
+                    { id: "context", label: "Bối cảnh thực tế", placeholder: "VD: Kiến trúc xây dựng" },
+                    { id: "challenge", label: "Nhiệm vụ thách thức", placeholder: "VD: Thiết kế mô hình nhà trong 30 phút" },
+                    { id: "product", label: "Sản phẩm tạo ra", placeholder: "VD: Mô hình 3D, app mini, poster" }
+                ],
+                template: `Hãy soạn bài STEM về [topic] lớp [grade] theo mô hình CCCC storytelling.
+• Context: bối cảnh [context].
+• Challenge: nhiệm vụ có ràng buộc [challenge].
+• Concept: kiến thức then chốt + sai lầm thường gặp.
+• Create: sản phẩm [product] + rubric 4 mức.
+• Kèm checklist an toàn, vật tư, ảnh minh họa gợi ý.`
+            },
+            2: {
+                title: "Bài học Flipped Classroom",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Phương trình bậc hai" }
+                ],
+                template: `Soạn video script 8–10 phút + worksheet trước giờ học cho bài [topic]. Trong lớp: hoạt động nhóm 3 pha khởi động–vận dụng–mở rộng; sau lớp: bài tập tự chọn theo 3 mức. Xuất bản Markdown kèm link hình/GeoGebra gợi ý.`
+            },
+            3: {
+                title: "Slide outline 20–30 phút",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Logarit và tính chất" }
+                ],
+                template: `Tạo outline 12–15 slide cho bài [topic], mỗi slide ghi: tiêu đề, 3 bullet chính, ví dụ ngắn, câu hỏi tương tác Mentimeter/Kahoot gợi ý.`
+            },
+            4: {
+                title: "Bộ câu hỏi Socratic",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Khái niệm đạo hàm" }
+                ],
+                template: `Viết 15 câu hỏi Socratic dẫn dắt học sinh tự phát hiện khái niệm [topic], sắp theo tiến trình: nhận biết → khái quát → phản ví dụ → khái niệm chính xác → áp dụng.`
+            },
+            5: {
+                title: "Bài tập phân hóa 3 mức",
+                fields: [
+                    { id: "topic", label: "Dạng toán", placeholder: "VD: Bài toán tối ưu" }
+                ],
+                template: `Tạo 12 bài [topic] (4 dễ, 4 trung bình, 4 khó). Kèm gợi ý từng bước và lời giải tối giản; đánh dấu năng lực mục tiêu, thời gian dự kiến.`
+            },
+            6: {
+                title: "Lỗi sai điển hình & kháng thuốc",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Giải phương trình lượng giác" }
+                ],
+                template: `Liệt kê 10 sai lầm phổ biến khi học [topic], vì sao sai, ví dụ minh họa, mẹo 'kháng thuốc' (thay đổi biểu diễn/đặt biến/hình học hóa).`
+            },
+            7: {
+                title: "Dự án mini 1 buổi",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Thống kê và xác suất" }
+                ],
+                template: `Thiết kế mini-project 45–60 phút về [topic]: đề bài theo chuẩn SMART, nguồn dữ liệu file/sheet/thực đo, sản phẩm, tiêu chí chấm (4 mức), rubric + mẫu báo cáo 1 trang.`
+            },
+            8: {
+                title: "Đề kiểm tra nhanh",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Hệ phương trình tuyến tính" }
+                ],
+                template: `Tạo 20 câu trắc nghiệm cho [topic]; xuất CSV (Câu hỏi;A;B;C;D;Đáp án;Giải thích 1 câu) dùng cho Google Forms/Quizizz. Phân loại theo mức độ.`
+            },
+            9: {
+                title: "Sinh đề LaTeX",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Tích phân và ứng dụng" }
+                ],
+                template: `Viết 1 file .tex (không preamble) cho chủ đề [topic] gồm:
+• Trắc nghiệm, Đúng/Sai, Điền kết quả, Tự luận;
+• \\Opensolutionfile/\\Closesolutionfile, bảng đáp án \\indapan;
+• Ký hiệu: \\e, \\dd, \\mathbb{P}, \\vv; dấu ',' thập phân.`
+            },
+            10: {
+                title: "GeoGebra / Desmos khám phá",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Đồ thị hàm số" }
+                ],
+                template: `Tạo 5 nhiệm vụ thao tác GeoGebra/Desmos cho [topic]: mô tả bước bấm, câu hỏi thăm dò, kết luận rút ra.`
+            },
+            11: {
+                title: "Ứng dụng CNTT mini",
+                fields: [
+                    { id: "topic", label: "Mô hình", placeholder: "VD: xác suất, lãi kép, dãy số" }
+                ],
+                template: `Viết hướng dẫn + snippet Python/Google Sheet để mô phỏng [topic], in bảng kết quả + đồ thị, kèm câu hỏi suy luận.`
+            },
+            12: {
+                title: "Bài toán thực tiễn theo ngành nghề",
+                fields: [
+                    { id: "field", label: "Ngành nghề", placeholder: "VD: tài chính, dữ liệu, y sinh, kỹ thuật" },
+                    { id: "topic", label: "Chủ đề toán", placeholder: "VD: Hàm số mũ và logarit" }
+                ],
+                template: `Tạo 8 bài toán ngữ cảnh [field] áp dụng [topic]. Mỗi bài có dữ liệu thực/tương tự, câu hỏi bậc thang, đáp án ngắn.`
+            },
+            13: {
+                title: "Kịch bản thuyết trình nhóm",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Ứng dụng đạo hàm trong kinh tế" }
+                ],
+                template: `Tạo script thuyết trình cho nhóm học sinh về [topic]: bố cục mở–thân–kết, 1 slide biểu đồ/đồ thị, 3 câu hỏi Q&A dự đoán và câu trả lời.`
+            },
+            14: {
+                title: "Kiểm tra miệng 5 phút",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Giới hạn dãy số" }
+                ],
+                template: `Tạo 20 prompt kiểm tra miệng nhanh cho [topic], thang điểm 10 theo 2 cột (miệng/đánh giá quá trình), tiêu chí quan sát thái độ–lập luận.`
+            },
+            15: {
+                title: "Ôn tập hệ thống hoá (Mindmap)",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Hàm số lượng giác" }
+                ],
+                template: `Tạo sơ đồ tư duy chữ (Markdown) cho [topic]: nút trung tâm, các nhánh định nghĩa–tính chất–công thức–mẹo–bài mẫu, 10 từ khóa nên nhớ.`
+            },
+            16: {
+                title: "Bilingual Math (VN–EN)",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Phương trình bậc hai" }
+                ],
+                template: `Soạn bản song ngữ Việt–Anh cho bài [topic]: từ vựng chính (table), ví dụ mẫu, câu hỏi giao tiếp lớp học; cuối bài có 'mini-dialogue' luyện nói.`
+            },
+            17: {
+                title: "Bộ Warm-up trò chơi 7 phút",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Số phức" }
+                ],
+                template: `Tạo 5 trò khởi động cho [topic] (sử dụng thẻ số, QR, bingo, Kahoot), mục tiêu kích hoạt kiến thức cũ, có hướng dẫn tổ chức & luật chơi.`
+            },
+            18: {
+                title: "Phiếu học tập 1 trang (A4)",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Bất phương trình bậc hai" }
+                ],
+                template: `Tạo worksheet 1 trang cho [topic] (không lời giải trên phiếu): phần A khởi động, B luyện tập, C vận dụng; chừa ô trống điền; cuối trang có QR 'gợi ý'.`
+            },
+            19: {
+                title: "Đánh giá năng lực & rubric",
+                fields: [
+                    { id: "task", label: "Mô tả nhiệm vụ", placeholder: "VD: Giải bài toán tối ưu thực tế", type: "textarea" }
+                ],
+                template: `Tạo rubric 4 mức đánh giá năng lực Toán cho nhiệm vụ [task] (tiêu chí: hiểu khái niệm, lập luận, mô hình hóa, giao tiếp toán, dùng công cụ).`
+            },
+            20: {
+                title: "Ngân hàng biến thể bài toán",
+                fields: [
+                    { id: "problem", label: "Mô tả bài toán gốc", placeholder: "VD: Tìm GTLN của hàm số trên đoạn", type: "textarea" }
+                ],
+                template: `Từ bài gốc [problem], tạo 10 biến thể tăng dần nhận thức (thay số, thay điều kiện, khái quát, phản ví dụ, bài toán ngược), ghi mục tiêu tư duy của mỗi biến thể.`
+            },
+            21: {
+                title: "Lịch trình 1 tuần ôn tập chủ đề",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Hình học giải tích" }
+                ],
+                template: `Tạo kế hoạch học 7 ngày cho [topic]: mỗi ngày 30–45 phút, danh sách nhiệm vụ, số câu, tiêu chí dừng, liên kết tài nguyên.`
+            },
+            22: {
+                title: "Tạo ngữ cảnh kể chuyện (story hook)",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Dãy số và cấp số" },
+                    { id: "context", label: "Bối cảnh", placeholder: "VD: học đường, địa phương, giải trí" }
+                ],
+                template: `Viết 3 'móc kể chuyện' (story hook) cho [topic] gắn với đời sống [context], đủ để mở bài 60–90 giây.`
+            },
+            23: {
+                title: "Hỏi – Đáp kiểu gia sư AI",
+                fields: [
+                    { id: "problem_type", label: "Dạng bài", placeholder: "VD: Giải phương trình chứa căn" }
+                ],
+                template: `Đóng vai gia sư, mô phỏng 8 phiên Hỏi–Đáp từng bước cho [problem_type]. Mỗi bước chỉ hỏi 1 ý, chờ câu trả lời của HS, sau đó mới gợi ý tiếp.`
+            },
+            24: {
+                title: "Tự động hóa trên Google Sheet (GVCN)",
+                fields: [
+                    { id: "topic", label: "Chủ đề", placeholder: "VD: Đạo hàm và ứng dụng" }
+                ],
+                template: `Tạo mẫu Google Sheet theo dõi tiến độ học [topic]: cột HS, Mục tiêu, Điểm luyện tập, Ghi chú lỗi sai, Đề nghị phụ đạo; kèm Apps Script nhập nhanh & thống kê.`
+            }
+        };
+
+        function updateFormFields() {
+            const selectedTemplate = document.getElementById('templateSelect').value;
+            const formFields = document.getElementById('formFields');
+            const template = templates[selectedTemplate];
+            
+            formFields.innerHTML = '';
+            
+            template.fields.forEach(field => {
+                const fieldDiv = document.createElement('div');
+                fieldDiv.className = 'mb-4';
+                
+                const label = document.createElement('label');
+                label.className = 'block text-sm font-medium text-gray-700 mb-2';
+                label.textContent = field.label;
+                
+                let input;
+                if (field.type === 'textarea') {
+                    input = document.createElement('textarea');
+                    input.className = 'w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-vertical';
+                    input.rows = 3;
+                } else {
+                    input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent';
+                }
+                
+                input.id = field.id;
+                input.placeholder = field.placeholder;
+                
+                fieldDiv.appendChild(label);
+                fieldDiv.appendChild(input);
+                formFields.appendChild(fieldDiv);
+            });
+        }
+
+        function generatePrompt() {
+            const selectedTemplate = document.getElementById('templateSelect').value;
+            const template = templates[selectedTemplate];
+            let prompt = template.template;
+            
+            template.fields.forEach(field => {
+                const value = document.getElementById(field.id).value || `[${field.label.toLowerCase()}]`;
+                prompt = prompt.replace(new RegExp(`\\[${field.id}\\]`, 'g'), value);
+            });
+            
+            document.getElementById('promptOutput').textContent = prompt;
+        }
+
+        function copyPrompt() {
+            const promptText = document.getElementById('promptOutput').textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Đã sao chép!';
+                btn.className = 'bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.className = 'bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-200';
+                }, 2000);
+            });
+        }
+
+        // Initialize form fields on page load
+        document.getElementById('templateSelect').addEventListener('change', updateFormFields);
+        updateFormFields();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9760fad5409ca459',t:'MTc1NjM1NDQ0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
